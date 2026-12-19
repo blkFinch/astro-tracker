@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Astro Tracker — Moon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <!-- Monochrome moon glyphs only (subset of Noto Emoji) -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Emoji&text=%F0%9F%8C%91%F0%9F%8C%92%F0%9F%8C%93%F0%9F%8C%94%F0%9F%8C%95%F0%9F%8C%96%F0%9F%8C%97%F0%9F%8C%98&display=block" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <script>
+    document.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "light");
+  </script>
+</head>
+<body>
+  <nav class="navbar">
+    <a class="site-title" href="./">Astro Tracker</a>
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">☀</button>
+  </nav>
+
+  <main class="reading-column">
+    <p class="meta-title" id="today"></p>
+
+    <section class="moon-hero">
+      <h1 class="jumbo" id="phase-name">&nbsp;</h1>
+      <p class="sub" id="illumination"></p>
+      <ol class="phase-chart" id="phase-chart" aria-label="Lunar phases"></ol>
+    </section>
+
+    <ul class="stat-list">
+      <li class="stat-row">
+        <span class="stat-label">Moon age</span>
+        <span class="leader" aria-hidden="true"></span>
+        <span class="stat-value" id="age"></span>
+      </li>
+      <li class="stat-row">
+        <span class="stat-label">Moon in</span>
+        <span class="leader" aria-hidden="true"></span>
+        <span class="stat-value" id="sign"></span>
+      </li>
+      <li class="stat-row">
+        <span class="stat-label">Next full moon</span>
+        <span class="leader" aria-hidden="true"></span>
+        <span class="stat-value" id="next-full"></span>
+        <span class="stat-note" id="next-full-rel"></span>
+      </li>
+      <li class="stat-row">
+        <span class="stat-label">Next new moon</span>
+        <span class="leader" aria-hidden="true"></span>
+        <span class="stat-value" id="next-new"></span>
+        <span class="stat-note" id="next-new-rel"></span>
+      </li>
+    </ul>
+  </main>
+
+  <footer class="publication-footer reading-column">
+    <nav>
+      <a href="https://blkfinch.github.io/">This Darkly Splendid World</a>
+      <a href="https://github.com/cosinekitty/astronomy">Astronomy Engine</a>
+    </nav>
+  </footer>
+
+  <script src="vendor/astronomy.browser.min.js"></script>
+  <script src="moon.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
